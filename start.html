@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Start Your Claim | RecoverX</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="./Assets/css/start.css" />
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+
+    <!-- Google Font -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+        rel="stylesheet" />
+
+    <!--
+        THEME FLASH PREVENTION
+        Runs synchronously before the browser paints anything.
+        Default is always "light"; we only honour a saved "dark" preference.
+    -->
+    <script>
+        (function () {
+            var saved = localStorage.getItem('recoverx-theme') || 'light';
+            document.documentElement.setAttribute('data-theme', saved);
+        })();
+    </script>
+</head>
+
+<body>
+
+    <!-- LOADER OVERLAY -->
+    <div id="loader-overlay" class="loader-overlay" style="display: none;">
+        <div class="loader-content">
+            <div class="spinner"></div>
+            <p>Processing your claim...</p>
+        </div>
+    </div>
+
+    <!-- TOP BANNER -->
+    <div class="top-banner">
+        <p>4.8 ★ Rated on Trustpilot</p>
+    </div>
+
+    <!-- HEADER — always white background -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo">
+                <a href="./index.html"><img src="./Img/logo2.png" alt="RecoverX Logo"></a>
+            </div>
+
+            <!-- THEME TOGGLE -->
+            <button id="theme-toggle-btn" class="theme-toggle-btn" aria-label="Toggle dark/light mode">
+                <span class="toggle-icon">🌙</span>
+                <span class="toggle-label">Dark Mode</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section" id="form-hero-section">
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content fade-in">
+                <div class="breadcrumb">
+                    <a href="./index.html">Home</a>
+                    <span>›</span>
+                    <a href="./start.html"><strong>Start Your Claim</strong></a>
+                </div>
+                <h1>Start Your Claim</h1>
+                <p>
+                    Answer a few quick questions and we'll arrange a free consultation
+                    to discuss your case.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORM SECTION -->
+    <section class="form-section fade-in" id="claim-form-section">
+        <div class="container form-container">
+
+            <!-- STEP 1 -->
+            <div class="form-step active" id="step-1">
+                <div class="step-row">
+                    <span>Step 1 of 5</span>
+                    <span class="progress-text">20%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 20%;"></div>
+                </div>
+                <h2 class="question-title">What happened to you?</h2>
+                <p class="question-subtitle">Select the option that best describes your situation.</p>
+                <div class="option-box active" data-value="trading">Trading / Investment Scam</div>
+                <div class="option-box" data-value="forex">Forex Trading Scam</div>
+                <div class="option-box" data-value="romance">Romance Scam</div>
+                <div class="option-box" data-value="phishing">Phishing / Impersonation</div>
+                <div class="option-box" data-value="shopping">Online Shopping Scam</div>
+                <div class="option-box" data-value="nft">NFT / Digital Assets Scam</div>
+                <div class="option-box" data-value="others">Others</div>
+                <div class="button-group">
+                    <button class="btn btn-next" id="next-step-1">Next</button>
+                </div>
+            </div>
+
+            <!-- STEP 2 -->
+            <div class="form-step" id="step-2">
+                <div class="step-row">
+                    <span>Step 2 of 5</span>
+                    <span class="progress-text">40%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 40%;"></div>
+                </div>
+                <h2 class="question-title">How much did you lose?</h2>
+                <p class="question-subtitle">Select the approximate amount</p>
+                <div class="option-box" data-value="under-5k">Under 5,000</div>
+                <div class="option-box" data-value="5k-25k">5,000 - 25,000</div>
+                <div class="option-box" data-value="25k-100k">25,000 - 100,000</div>
+                <div class="option-box" data-value="100k-500k">100,000 - 500,000</div>
+                <div class="option-box" data-value="500k-plus">500,000+</div>
+                <div class="option-box" data-value="prefer-not">Prefer not to say</div>
+                <div class="button-group">
+                    <button class="btn btn-back" id="back-step-2">← Back</button>
+                    <button class="btn btn-next" id="next-step-2">Next</button>
+                </div>
+            </div>
+
+            <!-- STEP 3 -->
+            <div class="form-step" id="step-3">
+                <div class="step-row">
+                    <span>Step 3 of 5</span>
+                    <span class="progress-text">60%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 60%;"></div>
+                </div>
+                <h2 class="question-title">When did this happen?</h2>
+                <p class="question-subtitle">Select the time frame</p>
+                <div class="option-box" data-value="less-3-months">Less than 3 months ago</div>
+                <div class="option-box" data-value="3-6-months">3 - 6 months ago</div>
+                <div class="option-box" data-value="6-12-months">6 - 12 months ago</div>
+                <div class="option-box" data-value="1-2-years">1 - 2 years ago</div>
+                <div class="option-box" data-value="2-plus-years">2+ years ago</div>
+                <div class="option-box" data-value="ongoing">Ongoing</div>
+                <div class="button-group">
+                    <button class="btn btn-back" id="back-step-3">← Back</button>
+                    <button class="btn btn-next" id="next-step-3">Next</button>
+                </div>
+            </div>
+
+            <!-- STEP 4 -->
+            <div class="form-step" id="step-4">
+                <div class="step-row">
+                    <span>Step 4 of 5</span>
+                    <span class="progress-text">80%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 80%;"></div>
+                </div>
+                <h2 class="question-title">Tell us more about your case</h2>
+                <p class="question-subtitle">Provide details and any supporting evidence.</p>
+                <form id="step-4-form" class="form-content">
+                    <div class="form-group">
+                        <label for="case-description" class="form-label">Describe what happened</label>
+                        <textarea id="case-description" class="form-textarea" placeholder="Include details such as the company/individual involved..." rows="6"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Supporting documents <span class="optional">(optional)</span></label>
+                        <p class="form-help-text">Screenshots, bank statements, contracts, emails – up to 10MB each</p>
+                        <div class="file-upload-area" id="file-upload-area">
+                            <svg class="upload-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                                <polyline points="17 8 12 3 7 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                                <line x1="12" y1="3" x2="12" y2="15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <p class="upload-text">Click to upload or drag files here</p>
+                            <p class="upload-formats">JPG, PNG, PDF, DOC, XLS, TXT</p>
+                            <input type="file" id="file-input" class="file-input" multiple accept=".jpg,.jpeg,.png,.pdf,.doc,.docx,.xls,.xlsx,.txt">
+                        </div>
+                        <div id="file-list" class="file-list"></div>
+                    </div>
+                </form>
+                <div class="button-group">
+                    <button class="btn btn-back" id="back-step-4">← Back</button>
+                    <button class="btn btn-next" id="next-step-4">Continue</button>
+                </div>
+            </div>
+
+            <!-- STEP 5 -->
+            <div class="form-step" id="step-5">
+                <div class="step-row">
+                    <span>Step 5 of 5</span>
+                    <span class="progress-text">100%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 100%;"></div>
+                </div>
+                <h2 class="question-title">Create your account</h2>
+                <p class="question-subtitle">Set up your account to track your case and receive updates.</p>
+                <form id="step-5-form" class="form-content">
+                    <div class="form-group">
+                        <label for="full-name" class="form-label">Full Name</label>
+                        <input type="text" id="full-name" class="form-input" placeholder="Your full name">
+                        <span class="error-message" id="error-full-name">Please input your full name</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" id="email" class="form-input" placeholder="your@email.com">
+                        <span class="error-message" id="error-email">Please input a valid email</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="country" class="form-label">Country</label>
+                        <select id="country" class="form-input">
+                            <option value="" disabled selected>Select your country</option>
+                            <option value="GB" data-code="+44">United Kingdom</option>
+                            <option value="US" data-code="+1">United States</option>
+                            <option value="TR" data-code="+90">Turkey</option>
+                            <option value="DE" data-code="+49">Germany</option>
+                            <option value="FR" data-code="+33">France</option>
+                            <option value="IT" data-code="+39">Italy</option>
+                            <option value="ES" data-code="+34">Spain</option>
+                            <option value="NL" data-code="+31">Netherlands</option>
+                            <option value="CH" data-code="+41">Switzerland</option>
+                            <option value="SE" data-code="+46">Sweden</option>
+                            <option value="NO" data-code="+47">Norway</option>
+                            <option value="DK" data-code="+45">Denmark</option>
+                            <option value="IE" data-code="+353">Ireland</option>
+                            <option value="BE" data-code="+32">Belgium</option>
+                            <option value="AT" data-code="+43">Austria</option>
+                            <option value="PT" data-code="+351">Portugal</option>
+                            <option value="GR" data-code="+30">Greece</option>
+                            <option value="PL" data-code="+48">Poland</option>
+                            <option value="FI" data-code="+358">Finland</option>
+                            <option value="CZ" data-code="+420">Czech Republic</option>
+                            <option value="HU" data-code="+36">Hungary</option>
+                            <option value="RO" data-code="+40">Romania</option>
+                            <option value="CA" data-code="+1">Canada</option>
+                            <option value="AU" data-code="+61">Australia</option>
+                            <option value="NZ" data-code="+64">New Zealand</option>
+                            <option value="SG" data-code="+65">Singapore</option>
+                            <option value="JP" data-code="+81">Japan</option>
+                            <option value="KR" data-code="+82">South Korea</option>
+                        </select>
+                        <span class="error-message" id="error-country">Please select your country</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone" class="form-label">Phone</label>
+                        <input type="tel" id="phone" class="form-input" placeholder="Your phone number">
+                        <span class="error-message" id="error-phone">Please input your phone number</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="password" class="form-label">Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="password" class="form-input" placeholder="Create a password">
+                            <i class="fas fa-eye toggle-password" id="togglePassword"></i>
+                        </div>
+                        <span class="error-message" id="error-password">Password must be at least 6 characters</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirm-password" class="form-label">Confirm Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="confirm-password" class="form-input" placeholder="Confirm password">
+                            <i class="fas fa-eye toggle-password" id="toggleConfirmPassword"></i>
+                        </div>
+                        <span class="error-message" id="error-confirm-password">Passwords do not match</span>
+                    </div>
+                    <p class="terms-text">
+                        By submitting, you agree to our <a href="javascript:void(0)" onclick="openModal('terms-modal')">Terms &amp; Conditions</a> and <a href="javascript:void(0)" onclick="openModal('privacy-modal')">Privacy Policy</a>
+                    </p>
+                </form>
+                <div class="button-group-vertical">
+                    <button class="btn btn-next" id="submit-claim">Submit Claim &amp; Create Account</button>
+                    <p class="signin-text">Already have an account? <a href="./index.html">Sign in first</a></p>
+                    <button class="btn btn-back" id="back-step-5">← Back</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CLIENT DASHBOARD SECTION -->
+    <section class="dashboard-section" id="client-dashboard-section" style="display: none;">
+        <div class="container">
+            <div class="success-banner-card" id="success-banner">
+                <div class="icon-container"><i class="fas fa-check-circle"></i></div>
+                <div class="content-container">
+                    <h2 class="banner-title">Case Filed Successfully</h2>
+                    <p class="banner-text">Your case <span id="dashboard-case-id">REC-XXXXXXX</span> has been filed successfully. Our team will review it shortly.</p>
+                </div>
+            </div>
+
+            <div class="client-portal-intro">
+                <small class="label">CLIENT PORTAL</small>
+                <h1 class="welcome-text">Welcome, <span id="dashboard-username">[USERNAME]</span>.</h1>
+                <p class="description">Your recovery team is actively reviewing your matter. This portal summarises the status of your active files, required actions, payment status, and updates from assigned counsel.</p>
+            </div>
+
+            <div class="dashboard-grid" id="main-dashboard-grid">
+                <div class="card active-case-card">
+                    <h3 class="card-title">PRIMARY ACTIVE MATTER</h3>
+                    <div class="case-details">
+                        <span class="priority-badge">Priority: Medium</span>
+                        <p><span id="dashboard-recovery-category">Romance Scam</span> • Filed <span id="dashboard-filing-date">Apr 30, 2026</span></p>
+                        <p>Case ID: <span id="dashboard-case-id-detail">REC-XXXXXXX</span></p>
+                    </div>
+                    <div class="status-badge">Status: Open</div>
+                </div>
+
+                <div class="card recovery-pipeline-card">
+                    <h3 class="card-title">Recovery Pipeline</h3>
+                    <div class="pipeline-tracker">
+                        <div class="pipeline-step completed">
+                            <div class="step-icon"><i class="fas fa-file-alt"></i></div>
+                            <div class="step-content">
+                                <p class="step-title">Case Filed</p>
+                                <small class="step-date">Today</small>
+                            </div>
+                        </div>
+                        <div class="pipeline-step">
+                            <div class="step-icon"><i class="fas fa-user-tie"></i></div>
+                            <div class="step-content"><p class="step-title">Counsel Assigned</p></div>
+                        </div>
+                        <div class="pipeline-step">
+                            <div class="step-icon"><i class="fas fa-search"></i></div>
+                            <div class="step-content"><p class="step-title">Investigation</p></div>
+                        </div>
+                        <div class="pipeline-step">
+                            <div class="step-icon"><i class="fas fa-gavel"></i></div>
+                            <div class="step-content"><p class="step-title">Legal Action</p></div>
+                        </div>
+                        <div class="pipeline-step">
+                            <div class="step-icon"><i class="fas fa-dollar-sign"></i></div>
+                            <div class="step-content"><p class="step-title">Funds Recovered</p></div>
+                        </div>
+                        <div class="pipeline-step">
+                            <div class="step-icon"><i class="fas fa-money-bill-wave"></i></div>
+                            <div class="step-content"><p class="step-title">Cleared For Disbursement</p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card payment-notice-card" id="payment-notice-section">
+                    <h3 class="card-title">Consultation Required</h3>
+                    <p>To proceed with legal review and fund tracing, a consultation payment is required before your assigned counsel can begin active investigation.</p>
+                    <div class="payment-details">
+                        <p>Amount Due: <span id="consultation-amount">$500.00 USD</span></p>
+                        <p>Country: <span id="payment-country">United States</span></p>
+                    </div>
+                    <button class="btn btn-primary" id="pay-now-btn">Pay Now</button>
+                </div>
+
+                <div class="card assigned-lawyer-card">
+                    <h3 class="card-title">Assigned Counsel</h3>
+                    <div class="lawyer-profile">
+                        <img id="lawyer-avatar" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=200&auto=format&fit=crop" alt="Lawyer Avatar" class="lawyer-avatar">
+                        <div class="lawyer-info">
+                            <h4 id="lawyer-name">Sarah Bennett</h4>
+                            <p id="lawyer-position">Senior Financial Recovery Counsel</p>
+                            <p class="specialty">Specializes in: <span id="lawyer-specialty">Crypto Fraud &amp; Asset Recovery</span></p>
+                            <div class="lawyer-status"><span class="status-indicator online blinking"></span> Online</div>
+                        </div>
+                    </div>
+                    <a href="mailto:recoverxrecoverx@gmail.com" class="btn btn-secondary"><i class="fas fa-envelope"></i> Mail Counsel</a>
+                </div>
+
+                <div class="card case-statistics-card">
+                    <h3 class="card-title">Case Statistics</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item"><span class="stat-value" data-target="1">0</span><span class="stat-label">Matters On File</span></div>
+                        <div class="stat-item"><span class="stat-value" data-target="1">0</span><span class="stat-label">Active Matters</span></div>
+                        <div class="stat-item"><span class="stat-value" data-target="0">0</span><span class="stat-label">Recovered To Date</span></div>
+                        <div class="stat-item"><span class="stat-value" data-target="20">0</span>%<span class="stat-label">Recovery Progress</span></div>
+                    </div>
+                </div>
+
+                <div class="card recent-updates-card">
+                    <h3 class="card-title">Docket Updates</h3>
+                    <div class="updates-content">
+                        <div class="empty-state"><i class="fas fa-bell"></i><p>No new updates. Your recovery team will post developments here as they occur.</p></div>
+                        <ul class="update-list"></ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAYMENT PAGE -->
+            <div id="payment-page-section" style="display: none;">
+                <div class="payment-page-header">
+                    <button class="btn btn-back" id="back-to-dashboard">← Back to Dashboard</button>
+                    <h2 class="question-title" style="margin-top: 30px;">Complete Your Payment</h2>
+                    <p class="question-subtitle">Choose your preferred payment method to proceed with your case.</p>
+                </div>
+
+                <div class="payment-methods-container">
+                    <div class="card bitcoin-payment-card">
+                        <h3 class="card-title">Bitcoin Payment</h3>
+                        <p>Send the exact consultation amount using Bitcoin to the wallet address below.</p>
+                        <div class="qr-code-placeholder"><img src="./Img/BTC.jpg" alt="Bitcoin QR Code"></div>
+                        <div class="wallet-address-container">
+                            <span id="bitcoin-wallet-address" class="bitcoin-address-text" style="overflow-wrap: break-word; white-space: normal; display: block; width: 100%;">19ZD3HkJCQBUPfEpPJzygxqmYrvannejYB</span>
+                            <button class="copy-wallet-btn"><i class="far fa-copy"></i> Copy</button>
+                        </div>
+                        <p class="copy-confirmation-message" style="display: none;">Wallet address copied!</p>
+                        <button class="btn btn-primary w-full" id="confirm-payment-btn" style="margin-top: 20px; width: 100%;">I have made the payment</button>
+                    </div>
+
+                    <div class="alternative-payment-section">
+                        <h3 class="card-title">Alternative Payment</h3>
+                        <p class="note-text">If you prefer an alternative payment method, please contact our billing department.</p>
+                        <a href="mailto:recoverxrecoverx@gmail.com" class="btn btn-secondary"><i class="fas fa-envelope"></i> RecoverX Support</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODALS -->
+    <div id="payment-modal" class="modal">
+        <div class="modal-content" style="text-align: center;">
+            <div class="modal-body">
+                <div class="spinner" style="margin: 20px auto;"></div>
+                <h3 id="payment-status-title">Confirming Payment...</h3>
+                <p id="payment-status-text">Please wait while we verify your transaction on the blockchain. This usually takes a few moments.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="terms-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('terms-modal')">&times;</span>
+            <div class="modal-header">
+                <a href="./index.html" class="modal-home-link"><i class="fas fa-home"></i> Home</a>
+                <h2>Terms &amp; Conditions</h2>
+            </div>
+            <div class="modal-body">
+                <p>Welcome to RecoverX. By using our services, you agree to the following terms:</p>
+                <h3>1. Service Description</h3>
+                <p>RecoverX provides financial recovery consulting and legal liaison services for victims of online fraud and scams. We do not guarantee the recovery of funds but commit to professional investigation and advocacy.</p>
+                <h3>2. Client Responsibilities</h3>
+                <p>Clients must provide accurate and complete information regarding their case. Any falsification of documents or details may result in immediate termination of services.</p>
+                <h3>3. Fees and Payments</h3>
+                <p>Consultation fees are required to initiate investigations. These fees cover administrative costs, initial legal review, and fund tracing operations.</p>
+                <h3>4. Confidentiality</h3>
+                <p>We maintain strict confidentiality regarding all client data and case details, shared only with assigned counsel and relevant authorities as required by law.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="privacy-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('privacy-modal')">&times;</span>
+            <div class="modal-header">
+                <a href="./index.html" class="modal-home-link"><i class="fas fa-home"></i> Home</a>
+                <h2>Privacy Policy</h2>
+            </div>
+            <div class="modal-body">
+                <p>Your privacy is paramount at RecoverX. This policy outlines how we handle your data:</p>
+                <h3>1. Data Collection</h3>
+                <p>We collect personal information (name, email, phone) and case-specific details to facilitate your recovery process.</p>
+                <h3>2. Data Usage</h3>
+                <p>Your data is used solely for case management, communication with assigned counsel, and providing updates on your recovery status.</p>
+                <h3>3. Data Security</h3>
+                <p>We employ industry-standard encryption and security protocols to protect your sensitive information from unauthorized access.</p>
+                <h3>4. Third-Party Sharing</h3>
+                <p>We do not sell your data. Information is only shared with legal partners directly involved in your case recovery.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Services</h3>
+                <ul class="footer-links">
+                    <li><a href="./trading.html">Trading Scams</a></li>
+                    <li><a href="./crypto.html">Cryptocurrency Recovery</a></li>
+                    <li><a href="./forex.html">Forex Trading Scams</a></li>
+                    <li><a href="./investment.html">Investment Scams</a></li>
+                    <li><a href="./bankfraud.html">Bank Fraud</a></li>
+                    <li><a href="./romancefraud.html">Romance Fraud</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <a href="mailto:recoverxrecoverx@gmail.com" class="contact-info">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                    RecoverX Support
+                </a>
+            </div>
+        </div>
+        <div class="footer-bottom"><p>&copy; RecoverX. All Rights Reserved.</p></div>
+    </footer>
+
+    <!-- SCROLL TO TOP -->
+    <button id="scrollToTop" aria-label="Scroll to top">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><polyline points="18 15 12 9 6 15"></polyline></svg>
+    </button>
+
+    <!-- JS -->
+    <script src="./Assets/js/start.js"></script>
+</body>
+</html>
